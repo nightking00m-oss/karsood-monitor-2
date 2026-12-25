@@ -1,0 +1,13 @@
+name: chain-a
+
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["chain-b"]
+    types: [completed]
+
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - run: sleep 8; echo "A done $(date -u +%H:%M:%S)"
